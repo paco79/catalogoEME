@@ -1,0 +1,11 @@
+{
+  "name": "eme-catalogo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend \"npm --prefix backend run dev\" \"npx --yes serve -l 5173 frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}

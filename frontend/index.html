@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EM&E | Catalogo y Soporte</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">EM&E Catalogo Seguro</span>
+      <h1>Selecciona tu producto y abre incidencias en minutos.</h1>
+      <p>
+        Acceso centralizado a productos EM&E, garantias, contactos y recursos privados.
+        Dise?ado para clientes industriales que necesitan respuesta rapida.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#catalogo">Ver productos</a>
+        <a class="btn ghost" href="#incidencias">Abrir incidencia</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="login" class="section login">
+      <div>
+        <h2>Acceso de clientes</h2>
+        <p>Inicia sesion para descargar manuales privados y abrir incidencias.</p>
+      </div>
+      <form id="login-form" class="card">
+        <label>
+          Email
+          <input type="email" name="email" required placeholder="cliente@empresa.com" />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required placeholder="********" />
+        </label>
+        <button class="btn primary" type="submit">Entrar</button>
+        <button class="btn ghost" type="button" id="logout-btn">Salir</button>
+      </form>
+      <div class="login-info" id="login-info"></div>
+    </section>
+
+    <section id="catalogo" class="section">
+      <div class="section-header">
+        <h2>Catalogo de productos EM&E</h2>
+        <p>Selecciona un producto y contacta al email especifico.</p>
+      </div>
+      <div id="product-list" class="grid"></div>
+    </section>
+
+    <section id="garantia" class="section">
+      <div class="section-header">
+        <h2>Condiciones de garantia</h2>
+        <p>Politicas generales. Personaliza este texto cuando lo necesites.</p>
+      </div>
+      <article class="card" id="warranty"></article>
+    </section>
+
+    <section id="contactos" class="section">
+      <div class="section-header">
+        <h2>Contactos EM&E</h2>
+        <p>Equipo de soporte, ventas y postventa.</p>
+      </div>
+      <div id="contact-list" class="grid compact"></div>
+    </section>
+
+    <section id="recursos" class="section">
+      <div class="section-header">
+        <h2>Videos y manuales privados</h2>
+        <p>Solo disponible para usuarios autenticados.</p>
+      </div>
+      <div id="resource-list" class="card"></div>
+      <form id="resource-form" class="card hidden" enctype="multipart/form-data">
+        <h3>Subir recurso (admin)</h3>
+        <label>
+          Titulo
+          <input type="text" name="title" required placeholder="Manual F15" />
+        </label>
+        <label>
+          Tipo
+          <select name="type" required>
+            <option value="manual">Manual</option>
+            <option value="video">Video</option>
+            <option value="guia">Guia</option>
+          </select>
+        </label>
+        <label>
+          Acceso
+          <select name="access_role" required>
+            <option value="client">Clientes</option>
+            <option value="sales">Ventas</option>
+            <option value="support">Soporte</option>
+            <option value="admin">Solo admin</option>
+          </select>
+        </label>
+        <label>
+          Archivo
+          <input type="file" name="file" required />
+        </label>
+        <button class="btn primary" type="submit">Subir</button>
+      </form>
+    </section>
+
+    <section id="incidencias" class="section">
+      <div class="section-header">
+        <h2>Incidencias y log de avisos</h2>
+        <p>Crea y consulta incidencias por cliente.</p>
+      </div>
+      <form id="incident-form" class="card">
+        <label>
+          Producto
+          <select name="product_id" id="incident-product" required></select>
+        </label>
+        <label>
+          Asunto
+          <input type="text" name="subject" required placeholder="Problema con el sensor" />
+        </label>
+        <label>
+          Descripcion
+          <textarea name="description" rows="4" required placeholder="Describe la incidencia..."></textarea>
+        </label>
+        <button class="btn primary" type="submit">Enviar incidencia</button>
+      </form>
+      <div id="incident-list" class="card"></div>
+    </section>
+
+    <section id="admin" class="section hidden">
+      <div class="section-header">
+        <h2>Panel admin</h2>
+        <p>Gestiona productos, contactos, garantia y usuarios.</p>
+      </div>
+      <div class="admin-grid">
+        <form id="product-form" class="card">
+          <h3>Nuevo producto</h3>
+          <label>Codigo <input type="text" name="code" required /></label>
+          <label>Nombre <input type="text" name="name" required /></label>
+          <label>Email soporte <input type="email" name="email" required /></label>
+          <label>Descripcion <textarea name="description" rows="3" required></textarea></label>
+          <button class="btn primary" type="submit">Crear</button>
+        </form>
+
+        <form id="contact-form" class="card">
+          <h3>Nuevo contacto</h3>
+          <label>Nombre <input type="text" name="name" required /></label>
+          <label>Rol <input type="text" name="role" required /></label>
+          <label>Email <input type="email" name="email" required /></label>
+          <label>Telefono <input type="text" name="phone" required /></label>
+          <button class="btn primary" type="submit">Crear</button>
+        </form>
+
+        <form id="warranty-form" class="card">
+          <h3>Editar garantia</h3>
+          <label>Titulo <input type="text" name="title" required /></label>
+          <label>Texto <textarea name="body" rows="6" required></textarea></label>
+          <button class="btn primary" type="submit">Guardar</button>
+        </form>
+
+        <form id="user-form" class="card">
+          <h3>Nuevo usuario</h3>
+          <label>Nombre <input type="text" name="name" required /></label>
+          <label>Email <input type="email" name="email" required /></label>
+          <label>Password <input type="text" name="password" required /></label>
+          <label>Rol
+            <select name="role">
+              <option value="client">Cliente</option>
+              <option value="sales">Ventas</option>
+              <option value="support">Soporte</option>
+              <option value="admin">Admin</option>
+            </select>
+          </label>
+          <button class="btn primary" type="submit">Crear usuario</button>
+        </form>
+      </div>
+
+      <div class="admin-grid">
+        <div class="card">
+          <h3>Contactos existentes</h3>
+          <div id="contact-admin-list"></div>
+        </div>
+        <div class="card">
+          <h3>Usuarios existentes</h3>
+          <div id="user-admin-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>EM&E Catalogo Seguro ? Version demo para personalizar con datos reales.</p>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
